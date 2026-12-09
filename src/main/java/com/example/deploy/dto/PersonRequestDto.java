@@ -2,14 +2,13 @@ package com.example.deploy.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class PersonRequestDto {
 
-    @NotNull(message = "La identificación es obligatoria")
-    private Long identification;
+    @NotBlank(message = "El id es obligatorio")
+    private String id;
 
     @NotBlank(message = "El nombre no puede estar vacío")
     private String name;
