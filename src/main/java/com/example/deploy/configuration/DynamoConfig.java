@@ -1,5 +1,6 @@
 package com.example.deploy.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
@@ -8,10 +9,12 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
 @Configuration
 public class DynamoConfig {
+
+    // Lambda define AWS_REGION automáticamente; el valor por defecto solo se usa al correr en local.
     @Bean
-    public DynamoDbClient getDynamoDbClient() {
+    public DynamoDbClient getDynamoDbClient(@Value("${AWS_REGION:us-east-2}") String region) {
         return DynamoDbClient.builder()
-                .region(Region.US_EAST_2)
+                .region(Region.of(region))
                 .build();
     }
 
