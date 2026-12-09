@@ -6,6 +6,11 @@ plugins {
 group = 'com.pragma'
 version = '0.0.1-SNAPSHOT'
 
+// Jar para Docker/ECS (ver Dockerfile). El de Lambda es el de shadowJar.
+bootJar {
+    archiveFileName = 'person-api.jar'
+}
+
 shadowJar {
     archiveClassifier = 'aws'
     archiveFileName = 'final-build-v1.jar'
